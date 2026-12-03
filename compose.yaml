@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: gravelhub-db
+    environment:
+      POSTGRES_DB: gravelhub
+      POSTGRES_USER: ${DB_USER:-gravelhub}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - gravelhub-data:/var/lib/postgresql/data
+
+volumes:
+  gravelhub-data:
