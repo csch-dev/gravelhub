@@ -228,6 +228,9 @@ cd frontend
 npm run build
 npm run lint
 ```
+## Dashboard Preview
+
+![GravelHub Dashboard](docs/images/dashboard.png)
 
 ## Roadmap
 
@@ -245,13 +248,6 @@ npm run lint
 - [x] React and TypeScript frontend
 - [x] Dashboard and statistics
 - [x] Initial automated backend testing
-
-```markdown
-## Dashboard Preview
-
-![GravelHub Dashboard](docs/images/dashboard.png)
-```
-
 
 ### Planned
 
