@@ -4,30 +4,35 @@ import java.util.List;
 import de.gravelhub.entity.Tour;
 import de.gravelhub.repository.TourRepository;
 import de.gravelhub.dto.TourCreateRequest;
+import de.gravelhub.exception.TourNotFoundException;
 import org.springframework.stereotype.Service;
-import org.springframework.http.HttpStatus;
-import org.springframework.web.server.ResponseStatusException;
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
+
+import de.gravelhub.repository.TrackPointRepository;
+import de.gravelhub.dto.TrackPointDto;
 
 @Service
 public class TourService {
 
     private final TourRepository tourRepository;
+    private final TrackPointRepository trackPointRepository;
 
-    public TourService(TourRepository tourRepository) {
+    public TourService(TourRepository tourRepository, TrackPointRepository trackPointRepository) {
         this.tourRepository = tourRepository;
+        this.trackPointRepository = trackPointRepository;
     }
 
     public List<Tour> getTours() {
         return tourRepository.findAll();
     }
+
+    public List<Tour> getToursByMinDistance(double minDistance) {
+        return tourRepository.findByDistanceGreaterThanEqual(minDistance);
+    }
   
     public Tour getTourById(Long id) {
         return tourRepository.findById(id)
-            .orElseThrow(() -> new ResponseStatusException(
-                HttpStatus.NOT_FOUND,
-                "Tour not found"
-            ));
+            .orElseThrow(() -> new TourNotFoundException(id));
     }
 
     public Tour createTour(TourCreateRequest request) {
@@ -61,5 +66,22 @@ public class TourService {
     public void deleteTour(Long id) {
         Tour tour = getTourById(id);
         tourRepository.delete(tour);
+    }
+
+    @Transactional(readOnly = true)
+    public List<TrackPointDto> getTrackPoints(Long tourId) {
+
+        getTourById(tourId);
+
+        return trackPointRepository
+            .findByTour_IdOrderByPointOrderAsc(tourId)
+            .stream()
+            .map(point -> new TrackPointDto(
+                point.getLatitude(),
+                point.getLongitude(),
+                point.getElevation(),
+                point.getRecordedAt()
+            ))
+            .toList();
     }
 }

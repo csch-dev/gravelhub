@@ -1,6 +1,9 @@
 package de.gravelhub.entity;
 
 import jakarta.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
 @Table(name = "tours")
@@ -17,9 +20,10 @@ public class Tour {
 
     private double distance;
     private int elevationGain;
-    private int duration;
+    private Integer duration;
 
     protected Tour() {
+        // Default constructor for JPA
     }
 
     public Tour(
@@ -27,7 +31,7 @@ public class Tour {
         String description,
         double distance,
         int elevationGain,
-        int duration
+        Integer duration
     ) {
         this.name = name;
         this.description = description;
@@ -72,11 +76,20 @@ public class Tour {
         this.elevationGain = elevationGain;
     }
 
-    public int getDuration() {
+    public Integer getDuration() {
         return duration;
     }
 
-    public void setDuration(int duration) {
+    public void setDuration(Integer duration) {
         this.duration = duration;
+    }
+
+    @OneToMany(mappedBy = "tour", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OrderBy("pointOrder ASC")
+    @JsonIgnore
+    private List<TrackPoint> trackPoints = new ArrayList<>();
+
+    public void addTrackPoint(TrackPoint trackPoint) {
+        trackPoints.add(trackPoint);
     }
 }

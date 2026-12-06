@@ -4,20 +4,19 @@ import jakarta.validation.constraints.*;
 
 public record TourCreateRequest(
 
-    @NotBlank
-    @Size(max = 255)
+    @NotBlank(message = "Name is required")
+    @Size(max = 255, message = "Name is too long")
     String name,
 
-    @Size(max = 2000)
+    @Size(max = 2000, message = "Description is too long")
     String description,
 
-    @Positive
+    @Positive(message = "Distance must be positive")
     double distance,
 
-    @PositiveOrZero
+    @PositiveOrZero(message = "Elevation gain must not be negative")
     int elevationGain,
 
-    @Positive
+    @Positive(message = "Duration must be positive")
     int duration
-
 ) {}
