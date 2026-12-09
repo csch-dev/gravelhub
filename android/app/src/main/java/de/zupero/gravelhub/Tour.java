@@ -18,11 +18,19 @@ public class Tour {
         return name;
     }
 
+    public String getDescription() {
+        return description;
+    }
+
     public double getDistance() {
         return distance;
     }
 
     public int getElevationGain() {
         return elevationGain;
+    }
+
+    public int getDuration() {
+        return duration;
     }
 }
